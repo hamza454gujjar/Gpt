@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- Mirrored from fraudgpt.org/login by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 18 Mar 2026 15:11:35 GMT -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - FraudGPT</title>
+    <meta name="robots" content="noindex, nofollow">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="https://fraudgpt.org/favicon.svg">
+    <link rel="icon" type="image/x-icon" href="https://fraudgpt.org/favicon.ico">
+    <link rel="apple-touch-icon" href="https://fraudgpt.org/favicon.svg">
+    
+    <link rel="stylesheet" href="https://fraudgpt.org/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1>FraudGPT</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="https://fraudgpt.org/index.html" class="nav-link">Home</a></li>
+                <li><a href="https://fraudgpt.org/product" class="nav-link">FraudGPT Pricing & Features</a></li>
+                <li><a href="https://fraudgpt.org/contact" class="nav-link">Contact</a></li>
+                <li><a href="https://fraudgpt.org/login" class="nav-link login-btn active">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="login-section">
+        <div class="container">
+            <div class="login-container">
+                <div class="login-header">
+                    <h1>Access Portal</h1>
+                    <p>Enter your credentials to access FraudGPT</p>
+                </div>
+
+                <form id="login-form" class="login-form">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" name="username" required>
+                        <div class="error-message" id="username-error"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" required>
+                        <div class="error-message" id="password-error"></div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary login-btn-submit">
+                        <span id="login-btn-text">Access System</span>
+                        <div id="login-loading" class="loading" style="display: none;"></div>
+                    </button>
+
+                    <div id="login-message" class="login-message"></div>
+                </form>
+
+                <div class="login-info">
+                    <div class="security-notice">
+                        <h3>🔒 Security Notice</h3>
+                        <p>This is a secure access portal. Only authorized users with valid credentials can access the system.</p>
+                    </div>
+
+                    <div class="access-features">
+                        <h3>Access Includes:</h3>
+                        <ul>
+                            <li>✅ Full FraudGPT AI Access</li>
+                            <li>✅ Advanced Security Tools</li>
+                            <li>✅ Real-time Analysis</li>
+                            <li>✅ Profile Management</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 FraudGPT. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Hardcoded user accounts - add new accounts here
+        // To add a new account, copy the template below and fill in the details:
+        /*
+        {
+            username: 'your_username',
+            password: 'your_password',
+            accountType: 'Administrator' // Options: Administrator, Manager, User, Premium, Moderator
+        },
+        */
+        const USER_ACCOUNTS = [
+            {
+                username: 'Crismargo00',
+                password: 'Selgros1!#7890',
+                accountType: '2 Months Access'
+            },
+            {
+                username: 'gazam609@gmail.com',
+                password: 'DFlPoab%77',
+                accountType: 'Monthly Access'
+            },
+            {
+                username: 'osint343@gmail.com',
+                password: 'W@nmei@2025',
+                accountType: '1 Month Access'
+            },
+            {
+                username: 'osint343',
+                password: 'test123!',
+                accountType: '1 Month Access'
+            }
+            // Add more accounts here using the template above
+        ];
+
+        // Default credentials for backward compatibility
+        const DEFAULT_CREDENTIALS = {
+            username: '',
+            password: ''
+        };
+
+        document.getElementById('login-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const loginBtn = document.querySelector('.login-btn-submit');
+            const loginBtnText = document.getElementById('login-btn-text');
+            const loginLoading = document.getElementById('login-loading');
+            const messageDiv = document.getElementById('login-message');
+
+            // Clear previous messages
+            messageDiv.innerHTML = '';
+            
+            // Show loading state
+            loginBtn.disabled = true;
+            loginBtnText.style.display = 'none';
+            loginLoading.style.display = 'inline-block';
+
+            // Simulate network delay
+            await new Promise(resolve => setTimeout(resolve, 1500));
+
+            try {
+                // Check credentials against hardcoded accounts
+                const validAccount = USER_ACCOUNTS.find(acc => acc.username === username && acc.password === password);
+                const storedCredentials = getStoredCredentials();
+                
+                if (validAccount || 
+                    (username === storedCredentials.username && password === storedCredentials.password) ||
+                    (username === DEFAULT_CREDENTIALS.username && password === DEFAULT_CREDENTIALS.password)) {
+                    
+                    // Successful login
+                    messageDiv.innerHTML = `
+                        <div class="message success">
+                            <h3>✅ Access Granted</h3>
+                            <p>Redirecting to your profile...</p>
+                        </div>
+                    `;
+                    
+                    // Store login session
+                    sessionStorage.setItem('isLoggedIn', 'true');
+                    sessionStorage.setItem('username', username);
+                    
+                    // Store account type
+                    if (validAccount) {
+                        sessionStorage.setItem('accountType', validAccount.accountType);
+                    } else {
+                        sessionStorage.setItem('accountType', 'Administrator');
+                    }
+                    
+                    // Redirect to profile
+                    setTimeout(() => {
+                        window.location.href = 'https://fraudgpt.org/profile';
+                    }, 2000);
+                    
+                } else {
+                    // Invalid credentials
+                    messageDiv.innerHTML = `
+                        <div class="message error">
+                            <h3>❌ Access Denied</h3>
+                            <p>Invalid username or password. Please try again.</p>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                messageDiv.innerHTML = `
+                    <div class="message error">
+                        <h3>❌ System Error</h3>
+                        <p>Unable to process login request. Please try again later.</p>
+                    </div>
+                `;
+            } finally {
+                // Restore button state
+                loginBtn.disabled = false;
+                loginBtnText.style.display = 'inline';
+                loginLoading.style.display = 'none';
+            }
+        });
+
+        // Get stored credentials from localStorage
+        function getStoredCredentials() {
+            const stored = localStorage.getItem('userCredentials');
+            if (stored) {
+                return JSON.parse(stored);
+            }
+            return DEFAULT_CREDENTIALS;
+        }
+
+
+
+        // Check if already logged in
+        document.addEventListener('DOMContentLoaded', function() {
+            if (sessionStorage.getItem('isLoggedIn') === 'true') {
+                window.location.href = 'https://fraudgpt.org/profile';
+            }
+        });
+    </script>
+
+    <style>
+        .login-section {
+            padding: 120px 0 80px;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            display: flex;
+            align-items: center;
+        }
+
+        .login-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: rgba(0, 255, 0, 0.02);
+            border: 1px solid #00ff00;
+            border-radius: 15px;
+            padding: 40px;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .login-header h1 {
+            font-size: 2.5rem;
+            color: #00ff00;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px #00ff00;
+        }
+
+        .login-header p {
+            color: #cccccc;
+            font-size: 1.1rem;
+        }
+
+        .login-form {
+            margin-bottom: 40px;
+        }
+
+        .login-btn-submit {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1rem;
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .login-message {
+            margin-top: 20px;
+        }
+
+
+
+        .login-info {
+            border-top: 1px solid rgba(0, 255, 0, 0.2);
+            padding-top: 30px;
+        }
+
+        .security-notice {
+            background: rgba(255, 170, 0, 0.05);
+            border: 1px solid #ffaa00;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .security-notice h3 {
+            color: #ffaa00;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .security-notice p {
+            color: #cccccc;
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        .access-features {
+            background: rgba(0, 255, 0, 0.05);
+            border: 1px solid rgba(0, 255, 0, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .access-features h3 {
+            color: #00ff00;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .access-features ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .access-features li {
+            color: #cccccc;
+            padding: 5px 0;
+            font-size: 0.9rem;
+        }
+
+        .terminal-effect {
+            font-family: 'Courier New', monospace;
+            background: #000;
+            color: #00ff00;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border: 1px solid #00ff00;
+        }
+
+        .cursor-blink {
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        @media (max-width: 768px) {
+            .login-container {
+                margin: 20px;
+                padding: 30px 20px;
+            }
+            
+            .login-header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"698358fcc88749f58667e53d62ba6731","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+
+<!-- Mirrored from fraudgpt.org/login by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 18 Mar 2026 15:11:35 GMT -->
+</html> 

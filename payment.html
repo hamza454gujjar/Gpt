@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- Mirrored from fraudgpt.org/payment by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 18 Mar 2026 15:11:35 GMT -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FraudGPT - Payment</title>
+    <meta name="description" content="Complete your FraudGPT purchase securely with cryptocurrency payments. Multiple payment options available.">
+    <meta name="robots" content="noindex, nofollow">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="https://fraudgpt.org/favicon.svg">
+    <link rel="icon" type="image/x-icon" href="https://fraudgpt.org/favicon.ico">
+    <link rel="apple-touch-icon" href="https://fraudgpt.org/favicon.svg">
+    
+    <link rel="stylesheet" href="https://fraudgpt.org/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1>FraudGPT</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="https://fraudgpt.org/index.html" class="nav-link">Home</a></li>
+                <li><a href="https://fraudgpt.org/product" class="nav-link">FraudGPT Pricing & Features</a></li>
+                <li><a href="https://fraudgpt.org/contact" class="nav-link">Contact</a></li>
+                <li><a href="https://fraudgpt.org/login" class="nav-link login-btn">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="payment-section">
+        <div class="container">
+            <div class="payment-container">
+                <h1 class="section-title">Complete Your Purchase</h1>
+                <div id="order-summary" class="order-summary">
+                    <h3>Order Summary</h3>
+                    <div class="order-item">
+                        <span id="selected-plan">Loading...</span>
+                        <span id="selected-price">$0</span>
+                    </div>
+                </div>
+
+                <form id="payment-form" class="payment-form">
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required>
+                        <div class="error-message" id="email-error"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="telegram">Telegram Username *</label>
+                        <input type="text" id="telegram" name="telegram" placeholder="@username" required>
+                        <div class="error-message" id="telegram-error"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="currency">Select Cryptocurrency</label>
+                        <select id="currency" name="currency" onchange="updatePaymentInfo()">
+                            <option value="btc">Bitcoin (BTC)</option>
+                            <option value="eth">Ethereum (ETH)</option>
+                            <option value="bsc">Binance Smart Chain (BNB)</option>
+                            <option value="usdt-erc20">USDT (ERC20)</option>
+                            <option value="usdt-bsc20">USDT (BSC20)</option>
+                            <option value="usdt-trc20">USDT (TRC20)</option>
+                        </select>
+                    </div>
+
+                    <div id="payment-info" class="payment-info">
+                        <div class="qr-container">
+                            <h3>Payment Information</h3>
+                            <div class="payment-details">
+                                <p><strong>Amount:</strong> <span id="crypto-amount">Loading...</span></p>
+                                <p><strong>Network:</strong> <span id="network-info">Loading...</span></p>
+                                <p><strong>Address:</strong></p>
+                                <div class="address-container">
+                                    <input type="text" id="payment-address" readonly onclick="copyAddress()">
+                                    <button type="button" onclick="copyAddress()" class="copy-btn">Copy</button>
+                                </div>
+                            </div>
+                            <div id="qr-code" class="qr-code">
+                                <img id="qr-image" src="#" alt="QR Code" style="display: none;">
+                                <div id="qr-placeholder">QR Code will appear here</div>
+                            </div>
+                            <p class="payment-note" id="payment-note">
+                                <strong>Important:</strong> Send the exact amount to the address above. 
+                                Payments are automatically verified within 10 minutes.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="user-address">Your Wallet Address (for verification) *</label>
+                        <input type="text" id="user-address" name="user-address" 
+                               placeholder="Enter the address you're sending from" required>
+                        <div class="error-message" id="address-error"></div>
+                    </div>
+
+                    <div class="payment-buttons">
+                        <button type="button" id="verify-payment-btn" onclick="verifyPayment()" 
+                                class="btn btn-primary" disabled>
+                            <span id="verify-btn-text">I Have Paid</span>
+                            <div id="verify-loading" class="loading" style="display: none;"></div>
+                        </button>
+                    </div>
+                </form>
+
+                <div id="payment-status" class="payment-status" style="display: none;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 FraudGPT. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://fraudgpt.org/config.js"></script>
+    <script src="https://fraudgpt.org/payment.js"></script>
+    <style>
+        .payment-section {
+            padding: 120px 0 80px;
+            min-height: 100vh;
+        }
+
+        .payment-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(0, 255, 0, 0.02);
+            border: 1px solid #00ff00;
+            border-radius: 15px;
+            padding: 40px;
+        }
+
+        .order-summary {
+            background: rgba(0, 255, 0, 0.05);
+            border: 1px solid #00ff00;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            color: #00ff00;
+        }
+
+        .payment-form {
+            margin-bottom: 30px;
+        }
+
+        .payment-info {
+            background: rgba(0, 255, 0, 0.05);
+            border: 1px solid #00ff00;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .payment-details p {
+            margin: 10px 0;
+            color: #cccccc;
+        }
+
+        .address-container {
+            display: flex;
+            gap: 10px;
+            margin: 10px 0;
+        }
+
+        .address-container input {
+            flex: 1;
+            font-family: monospace;
+            font-size: 0.9rem;
+        }
+
+        .copy-btn {
+            padding: 12px 20px;
+            background: rgba(0, 204, 204, 0.1);
+            border: 1px solid #00cccc;
+            color: #00cccc;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .copy-btn:hover {
+            background: #00cccc;
+            color: #000;
+        }
+
+        .payment-note {
+            color: #ffaa00;
+            font-size: 0.9rem;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .payment-buttons {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .error-message {
+            color: #ff0000;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .payment-status {
+            text-align: center;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        #qr-placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 200px;
+            border: 2px dashed #00ff00;
+            border-radius: 10px;
+            color: #00ff00;
+        }
+
+        #qr-image {
+            max-width: 200px;
+            max-height: 200px;
+            border-radius: 10px;
+        }
+
+        /* Fix white background on cryptocurrency selector */
+        #currency {
+            background: rgba(0, 255, 0, 0.05) !important;
+            color: #00ff00 !important;
+        }
+
+        #currency option {
+            background: #0a0a0a !important;
+            color: #00ff00 !important;
+        }
+    </style>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"698358fcc88749f58667e53d62ba6731","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+
+<!-- Mirrored from fraudgpt.org/payment by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 18 Mar 2026 15:11:35 GMT -->
+</html> 
